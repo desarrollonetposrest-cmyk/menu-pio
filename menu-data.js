@@ -1,6 +1,6 @@
 window.NETPOS_MENU = {
   "version": 2,
-  "generado": "2026-12-26T11:14:38",
+  "generado": "2026-12-26T11:17:22",
   "empresa": "PIO, C.A.",
   "rif": "J-299816876",
   "origen": "ItemsMenuVentas + GruposMenu (marcados para menú digital)",
@@ -16,7 +16,7 @@ window.NETPOS_MENU = {
     "whatsapp": "04244957033",
     "colores": {
       "fondo": "#121212",
-      "acento": "#64F21D",
+      "acento": "#F97316",
       "tarjeta": "#1E1E1E",
       "texto": "#CBD5E1"
     },
