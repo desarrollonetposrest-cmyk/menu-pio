@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generado": "2026-12-26T10:57:59",
+  "generado": "2026-12-26T11:02:20",
   "empresa": "PIO, C.A.",
   "rif": "J-299816876",
   "origen": "ItemsMenuVentas + GruposMenu (todos)",
@@ -16,9 +16,9 @@
     "whatsapp": "04244957033",
     "colores": {
       "fondo": "#121212",
-      "acento": "#F97316",
+      "acento": "#64F21D",
       "tarjeta": "#1E1E1E",
-      "texto": "#FFFFFF"
+      "texto": "#CBD5E1"
     },
     "banners": ["https://www.shutterstock.com/image-vector/delicious-homemade-burger-chili-bbq-260nw-1804330342.jpg", "https://www.shutterstock.com/image-photo/delicious-burger-50-discount-offer-260nw-2683528001.jpg", "https://www.shutterstock.com/image-photo/delicious-burger-menu-social-media-260nw-2785526755.jpg", "https://i.pinimg.com/736x/d9/2f/d8/d92fd88e4ea1c0000fa70f6b4a65201d.jpg"]
   },
@@ -64,7 +64,7 @@
     {"codigo":"0064","catId":"02","categoria":"RACIONES","nombre":"TABAQUITOS  7 UNIDADES","descripcion":"","precio":7.5,"imagen":"","platoDelDia":false},
     {"codigo":"0006","catId":"03","categoria":"SANDWICH","nombre":"ARAYES  (NOVIAS)","descripcion":"","precio":8,"imagen":"","platoDelDia":true},
     {"codigo":"0003","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE  KAFTA","descripcion":"pan 200g carne o pollo","precio":5,"imagen":"https://kikifoodies.com/wp-content/uploads/2026/02/ET5B9002-scaled.jpeg","platoDelDia":true},
-    {"codigo":"0004","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE  TABOK","descripcion":"","precio":3,"imagen":"","platoDelDia":false},
+    {"codigo":"0004","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE  TABOK","descripcion":"pan arabe 150 carrne 150 de pollo","precio":3,"imagen":"https://foxeslovelemons.com/wp-content/uploads/2023/06/Chicken-Shawarma-8.jpg","platoDelDia":false},
     {"codigo":"0075","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE KIBBE","descripcion":"","precio":7,"imagen":"","platoDelDia":false},
     {"codigo":"0005","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  FALAFEL","descripcion":"","precio":2,"imagen":"","platoDelDia":false},
     {"codigo":"0017","catId":"04","categoria":"PLATOS  MIXTOS","nombre":"PINCHOS  DE POLLO","descripcion":"","precio":18,"imagen":"","platoDelDia":false},
