@@ -1,11 +1,11 @@
 window.NETPOS_MENU = {
   "version": 2,
-  "generado": "2026-12-26T09:47:43",
+  "generado": "2026-12-26T10:24:55",
   "empresa": "PIO, C.A.",
   "rif": "J-299816876",
   "origen": "ItemsMenuVentas + GruposMenu (todos)",
   "config": {
-    "modelo": 2,
+    "modelo": 1,
     "temaOscuro": true,
     "carrito": true,
     "moneda": "$",
@@ -15,10 +15,10 @@ window.NETPOS_MENU = {
     "telefono": "04244957033",
     "whatsapp": "04244957033",
     "colores": {
-      "fondo": "#FFFFFF",
-      "acento": "#22C55E",
-      "tarjeta": "#CBD5E1",
-      "texto": "#1E293B"
+      "fondo": "#121212",
+      "acento": "#F97316",
+      "tarjeta": "#1E1E1E",
+      "texto": "#FFFFFF"
     },
     "banners": ["https://www.shutterstock.com/image-vector/delicious-homemade-burger-chili-bbq-260nw-1804330342.jpg", "https://www.shutterstock.com/image-photo/delicious-burger-50-discount-offer-260nw-2683528001.jpg", "https://www.shutterstock.com/image-photo/delicious-burger-menu-social-media-260nw-2785526755.jpg", "https://i.pinimg.com/736x/d9/2f/d8/d92fd88e4ea1c0000fa70f6b4a65201d.jpg"]
   },
@@ -63,7 +63,7 @@ window.NETPOS_MENU = {
     {"codigo":"0054","catId":"02","categoria":"RACIONES","nombre":"TABAQUITOS  15 UNID","descripcion":"","precio":15,"imagen":"","platoDelDia":false},
     {"codigo":"0064","catId":"02","categoria":"RACIONES","nombre":"TABAQUITOS  7 UNIDADES","descripcion":"","precio":7.5,"imagen":"","platoDelDia":false},
     {"codigo":"0006","catId":"03","categoria":"SANDWICH","nombre":"ARAYES  (NOVIAS)","descripcion":"","precio":8,"imagen":"","platoDelDia":true},
-    {"codigo":"0003","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE  KAFTA","descripcion":"","precio":5,"imagen":"","platoDelDia":true},
+    {"codigo":"0003","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE  KAFTA","descripcion":"pan 200g carne o pollo","precio":5,"imagen":"https://kikifoodies.com/wp-content/uploads/2026/02/ET5B9002-scaled.jpeg","platoDelDia":true},
     {"codigo":"0004","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE  TABOK","descripcion":"","precio":3,"imagen":"","platoDelDia":false},
     {"codigo":"0075","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  DE KIBBE","descripcion":"","precio":7,"imagen":"","platoDelDia":false},
     {"codigo":"0005","catId":"03","categoria":"SANDWICH","nombre":"SANDWICH  FALAFEL","descripcion":"","precio":2,"imagen":"","platoDelDia":false},
