@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "generado": "2026-12-26T11:03:29",
+  "generado": "2026-12-26T11:14:06",
   "empresa": "PIO, C.A.",
   "rif": "J-299816876",
-  "origen": "ItemsMenuVentas + GruposMenu (todos)",
+  "origen": "ItemsMenuVentas + GruposMenu (marcados para menú digital)",
   "config": {
     "modelo": 1,
     "temaOscuro": true,
     "carrito": true,
     "moneda": "$",
     "dominio": "https://desarrollonetposrest-cmyk.github.io/menu-pio/",
-    "maps": "https://maps.app.goo.gl/nzX4LZJmYe2MLdWy8",
+    "maps": "https://www.google.com/maps/place/Drilos+Restaurant/@10.0403938,-69.2519935,15z/data=!4m6!3m5!1s0x8e875dda46d72e1b:0x9d3ab3d2525e6ee4!8m2!3d10.0366909!4d-69.2538625!16s%2Fg%2F1vj607vw?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     "horario": "Horario",
     "telefono": "04244957033",
     "whatsapp": "04244957033",
@@ -23,7 +23,7 @@
     "banners": ["https://www.shutterstock.com/image-vector/delicious-homemade-burger-chili-bbq-260nw-1804330342.jpg", "https://www.shutterstock.com/image-photo/delicious-burger-50-discount-offer-260nw-2683528001.jpg", "https://www.shutterstock.com/image-photo/delicious-burger-menu-social-media-260nw-2785526755.jpg", "https://i.pinimg.com/736x/d9/2f/d8/d92fd88e4ea1c0000fa70f6b4a65201d.jpg"]
   },
   "categorias": [
-    {"id":"01","nombre":"SHAWARMA","imagen":"","total":13},
+    {"id":"01","nombre":"SHAWARMA","imagen":"https://www.simplyquinoa.com/wp-content/uploads/2023/05/chicken-shawarma-gyros-9.jpg","total":13},
     {"id":"02","nombre":"RACIONES","imagen":"","total":11},
     {"id":"03","nombre":"SANDWICH","imagen":"","total":5},
     {"id":"04","nombre":"PLATOS  MIXTOS","imagen":"","total":8},
