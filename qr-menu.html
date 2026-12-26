@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código QR - Menú Digital</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',Roboto,sans-serif; background:#121216; color:#f5f5f7; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .card { background:#1c1d24; border:1px solid rgba(255,255,255,0.12); border-radius:20px; max-width:460px; width:100%; padding:28px 24px; text-align:center; box-shadow:0 18px 48px rgba(0,0,0,0.45); }
+    .brand { font-size:1.55rem; font-weight:800; margin-bottom:4px; }
+    .rif { font-size:.88rem; color:#a1a1aa; margin-bottom:14px; }
+    .qr-wrap { background:#ffffff; padding:18px; border-radius:16px; display:inline-block; border:4px solid #22c55e; margin:10px auto 14px; }
+    canvas { display:block; width:240px; height:240px; image-rendering:pixelated; }
+    .scan-hint { font-size:.95rem; font-weight:700; letter-spacing:.04em; color:#f5f5f7; margin-bottom:14px; }
+    .url-row { display:flex; gap:8px; margin-bottom:12px; }
+    .url-row input { flex:1; padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:#111218; color:#fff; font-size:.88rem; }
+    .btn-row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+    button, a.btn { border:0; border-radius:10px; padding:10px 16px; font-weight:700; font-size:.9rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn-pri { background:#22c55e; color:#0b120e; }
+    .btn-sec { background:#2a2b35; color:#fff; border:1px solid rgba(255,255,255,0.12); }
+    .warn { background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.45); color:#fbbf24; font-size:.83rem; padding:10px 12px; border-radius:10px; margin-bottom:14px; text-align:left; line-height:1.4; }
+    @media print {
+      body { background:#fff; color:#111; }
+      .card { background:#fff; color:#111; border:2px solid #222; box-shadow:none; }
+      .scan-hint { color:#111; }
+      .url-row, .btn-row, .warn { display:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand" id="qBrand">Menú Digital</div>
+    <div class="rif" id="qRif"></div>
+    <div class="warn" id="qWarn" style="display:none">Aún no has configurado una URL pública en <strong>Dominio / URL del Menú</strong>. Pégala aquí abajo cuando publiques en GitHub Pages o tu hosting para generar el QR definitivo.</div>
+    <div class="qr-wrap" id="qWrap"><canvas id="qCanvas" width="320" height="320"></canvas></div>
+    <div class="scan-hint">ESCANEA PARA VER NUESTRO MENÚ</div>
+    <div class="url-row">
+      <input type="text" id="qUrl" placeholder="https://usuario.github.io/tu-menu/">
+      <button class="btn-sec" type="button" onclick="drawQR()">Actualizar</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-pri" type="button" onclick="downloadPng()">Descargar PNG</button>
+      <button class="btn-sec" type="button" onclick="window.print()">Imprimir Tarjeta</button>
+      <a class="btn btn-sec" id="qOpen" href="index.html" target="_blank">Abrir Menú</a>
+    </div>
+  </div>
+  <script src="menu-data.js"></script>
+  <script>
+    const QR = (() => {
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+      function rsGen(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const np = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) { np[j] ^= p[j]; np[j + 1] ^= mul(p[j], EXP[i]); }
+          p = np;
+        }
+        return p;
+      }
+      function rsRem(data, deg) {
+        const gen = rsGen(deg), res = data.concat(new Array(deg).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef) for (let j = 1; j < gen.length; j++) res[i + j] ^= mul(gen[j], coef);
+        }
+        return res.slice(data.length);
+      }
+      const SPECS = [
+        [1, 16, 10, 1, 16, 0, 0, [], 0],
+        [2, 28, 16, 1, 28, 0, 0, [6,18], 0],
+        [3, 44, 26, 1, 44, 0, 0, [6,22], 0],
+        [4, 64, 18, 2, 32, 0, 0, [6,26], 0],
+        [5, 86, 24, 2, 43, 0, 0, [6,30], 0],
+        [6, 108, 16, 4, 27, 0, 0, [6,34], 0],
+        [7, 124, 18, 4, 31, 0, 0, [6,22,38], 0x07C94],
+        [8, 154, 22, 2, 38, 2, 39, [6,24,42], 0x085BC],
+        [9, 182, 22, 3, 36, 2, 37, [6,26,46], 0x09A99]
+      ];
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text || 'https://netpos.app'));
+        const spec = SPECS.find(s => (s[1] - 2) >= bytes.length) || SPECS[SPECS.length - 1];
+        const [ver, cap, ecLen, b1, d1, b2, d2, align, verBits] = spec;
+        const raw = bytes.slice(0, cap - 2);
+        const bits = [];
+        const pushBits = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+        pushBits(4, 4); pushBits(raw.length, 8);
+        raw.forEach(c => pushBits(c, 8));
+        pushBits(0, Math.min(4, cap * 8 - bits.length));
+        while (bits.length % 8) bits.push(0);
+        const cw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0; for (let k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b);
+        }
+        for (let i = 0; cw.length < cap; i++) cw.push(i % 2 === 0 ? 0xEC : 0x11);
+        const blocks = [], ecs = [];
+        let pos = 0;
+        for (let i = 0; i < b1; i++) { const bl = cw.slice(pos, pos + d1); pos += d1; blocks.push(bl); ecs.push(rsRem(bl, ecLen)); }
+        for (let i = 0; i < b2; i++) { const bl = cw.slice(pos, pos + d2); pos += d2; blocks.push(bl); ecs.push(rsRem(bl, ecLen)); }
+        const stream = [];
+        const maxD = Math.max(d1, d2);
+        for (let i = 0; i < maxD; i++) blocks.forEach(bl => { if (i < bl.length) stream.push(bl[i]); });
+        for (let i = 0; i < ecLen; i++) ecs.forEach(ec => stream.push(ec[i]));
+        const N = ver * 4 + 17;
+        const M = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+        const F = Array.from({ length: N }, () => new Uint8Array(N));
+        const putF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { M[r][c] = v ? 1 : 0; F[r][c] = 1; } };
+        const finder = (tr, tc) => {
+          for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+            const rr = tr + r, cc = tc + c;
+            if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+            const on = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+            putF(rr, cc, on);
+          }
+        };
+        finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+        for (let i = 8; i < N - 8; i++) { putF(6, i, i % 2 === 0); putF(i, 6, i % 2 === 0); }
+        putF(N - 8, 8, 1);
+        for (let i = 0; i < align.length; i++) for (let j = 0; j < align.length; j++) {
+          const cr = align[i], cc = align[j];
+          if (F[cr][cc]) continue;
+          for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) putF(cr + r, cc + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
+        }
+        for (let i = 0; i <= 8; i++) { if (i !== 6) { F[8][i] = 1; F[i][8] = 1; } }
+        for (let i = 0; i < 8; i++) { F[8][N - 1 - i] = 1; if (i < 7) F[N - 1 - i][8] = 1; }
+        if (ver >= 7) {
+          for (let i = 0; i < 18; i++) {
+            const bit = (verBits >> i) & 1;
+            putF(Math.floor(i / 3), N - 11 + (i % 3), bit);
+            putF(N - 11 + (i % 3), Math.floor(i / 3), bit);
+          }
+        }
+        const bitStream = [];
+        stream.forEach(b => { for (let i = 7; i >= 0; i--) bitStream.push((b >> i) & 1); });
+        let bi = 0, dir = -1;
+        for (let col = N - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let cnt = 0; cnt < N; cnt++) {
+            const row = dir === -1 ? (N - 1 - cnt) : cnt;
+            for (let dx = 0; dx < 2; dx++) {
+              const cc = col - dx;
+              if (!F[row][cc]) M[row][cc] = bi < bitStream.length ? bitStream[bi++] : 0;
+            }
+          }
+          dir = -dir;
+        }
+        const maskFn = [
+          (r,c)=>(r+c)%2===0, (r,c)=>r%2===0, (r,c)=>c%3===0, (r,c)=>(r+c)%3===0,
+          (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0, (r,c)=>((r*c)%2+(r*c)%3)===0,
+          (r,c)=>(((r*c)%2+(r*c)%3)%2)===0, (r,c)=>(((r+c)%2+(r*c)%3)%2)===0
+        ];
+        const FMT_M = [0x5412,0x5125,0x5E7C,0x5B4B,0x45F9,0x40CE,0x4F97,0x4AA0];
+        let bestPen = 1e9, bestGrid = null;
+        for (let m = 0; m < 8; m++) {
+          const G = M.map((row, r) => row.map((v, c) => F[r][c] ? v : (v ^ (maskFn[m](r, c) ? 1 : 0))));
+          const fmt = FMT_M[m];
+          for (let i = 0; i < 6; i++) { G[8][i] = (fmt >> (14 - i)) & 1; G[i][8] = (fmt >> i) & 1; }
+          G[8][7] = (fmt >> 8) & 1; G[8][8] = (fmt >> 7) & 1; G[7][8] = (fmt >> 6) & 1;
+          for (let i = 0; i < 8; i++) G[8][N - 1 - i] = (fmt >> i) & 1;
+          for (let i = 0; i < 7; i++) G[N - 1 - i][8] = (fmt >> (14 - i)) & 1;
+          let pen = 0;
+          for (let r = 0; r < N; r++) {
+            let run = 1;
+            for (let c = 1; c < N; c++) { if (G[r][c] === G[r][c-1]) run++; else { if (run >= 5) pen += run - 2; run = 1; } }
+            if (run >= 5) pen += run - 2;
+          }
+          for (let c = 0; c < N; c++) {
+            let run = 1;
+            for (let r = 1; r < N; r++) { if (G[r][c] === G[r-1][c]) run++; else { if (run >= 5) pen += run - 2; run = 1; } }
+            if (run >= 5) pen += run - 2;
+          }
+          if (pen < bestPen) { bestPen = pen; bestGrid = G; }
+        }
+        return bestGrid;
+      }
+      return { encode };
+    })();
+
+    function drawQR(){
+      const inp = document.getElementById('qUrl');
+      const val = (inp.value || '').trim() || 'index.html';
+      const grid = QR.encode(val);
+      const n = grid.length, pad = 2, total = n + pad * 2;
+      const cv = document.getElementById('qCanvas'), ctx = cv.getContext('2d');
+      const cell = Math.floor(cv.width / total);
+      const offset = Math.floor((cv.width - cell * total) / 2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#111111';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (grid[r][c]) ctx.fillRect(offset + (c + pad) * cell, offset + (r + pad) * cell, cell, cell);
+      }
+      document.getElementById('qOpen').href = val;
+    }
+    function downloadPng(){
+      const cv = document.getElementById('qCanvas');
+      const a = document.createElement('a');
+      a.download = 'qr-menu.png';
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
+    function initQr(data){
+      if(!data) return;
+      document.getElementById('qBrand').textContent = data.empresa || 'Menú Digital';
+      if(data.rif) document.getElementById('qRif').textContent = 'RIF: ' + data.rif;
+      const acc = (data.config && data.config.colores && data.config.colores.acento) || '#22c55e';
+      document.getElementById('qWrap').style.borderColor = acc;
+      document.querySelector('.btn-pri').style.backgroundColor = acc;
+      let u = (data.config && data.config.dominio) ? data.config.dominio.trim() : '';
+      if(u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+      if(!u && location.protocol && location.protocol.indexOf('http') === 0) u = location.href.replace(/qr-menu\.html.*/i, '');
+      document.getElementById('qWarn').style.display = u ? 'none' : 'block';
+      document.getElementById('qUrl').value = u || 'https://tu-usuario.github.io/tu-menu/';
+      drawQR();
+    }
+    if(window.NETPOS_MENU) initQr(window.NETPOS_MENU);
+    if(location.protocol && location.protocol.indexOf('http') === 0){
+      fetch('menu.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if(j) initQr(j); }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
