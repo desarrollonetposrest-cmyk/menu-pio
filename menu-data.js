@@ -1,6 +1,6 @@
 window.NETPOS_MENU = {
   "version": 2,
-  "generado": "2026-12-27T11:21:55",
+  "generado": "2026-12-27T11:25:50",
   "empresa": "PIO, C.A.",
   "rif": "J-299816876",
   "origen": "ItemsMenuVentas + GruposMenu (todos)",
